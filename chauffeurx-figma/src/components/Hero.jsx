@@ -30,7 +30,7 @@ export default function Hero() {
     <section className="relative min-h-[875px] w-full overflow-hidden bg-white">
 
       {/* Background Image */}
-      <div className="absolute bottom-0 left-0 z-0 h-[560px] w-full">
+      <div className="absolute bottom-0 left-0 z-0 h-[1000px] w-full">
 
  <img
   src={background}

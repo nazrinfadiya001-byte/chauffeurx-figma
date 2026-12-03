@@ -1,6 +1,5 @@
 import React from "react";
-import logo from "../assets/logo.svg"
-
+import logo from "../assets/logo.svg"; // അല്ലെങ്കിൽ logo.png
 
 const navItems = [
   "Platform",
@@ -14,14 +13,14 @@ function NavButton({ children, primary = false }) {
   return (
     <button
       type="button"
-      className={`flex h-[30px] shrink-0 items-center gap-[5px] border pr-[9px] text-[10px] font-medium text-black transition ${
+      className={`flex h-[32px] shrink-0 items-center gap-[6px] border pr-[12px] text-[11px] font-medium text-black transition cursor-pointer ${
         primary
-          ? "w-[99px] border-[#d6df91] bg-[#e5eba5] hover:bg-[#d8e48d]"
-          : "w-[84px] border-[#555555] bg-white hover:bg-gray-100"
+          ? "min-w-[110px] border-[#d6df91] bg-[#e5eba5] hover:bg-[#d8e48d]"
+          : "min-w-[85px] border-[#555555] bg-white hover:bg-gray-100"
       }`}
     >
       <span
-        className="h-full w-[13px] shrink-0 bg-[#092d1c]"
+        className="h-full w-[14px] shrink-0 bg-[#092d1c]"
         style={{
           clipPath: "polygon(0 0, 100% 50%, 0 100%)",
         }}
@@ -33,29 +32,31 @@ function NavButton({ children, primary = false }) {
 
 export default function Navbar() {
   return (
-    <header className="absolute left-1/2 top-[54px] z-50 w-[calc(100%-40px)] max-w-[1153px] -translate-x-1/2">
-
-      <nav className="flex h-[41px] w-full items-center justify-between">
-
-        {/* Logo */}
-<a
-  href="/"
-  className="flex h-[41px] w-[171.086px] shrink-0 items-center"
->
-  <img
-    src="/logo.svg"
-    alt="ChauffeurX"
-    className="h-[41px] w-full object-contain object-left"
-  />
-</a>
+    <header className="absolute left-1/2 top-[40px] z-50 w-[calc(100%-40px)] max-w-[1153px] -translate-x-1/2">
+      <nav className="flex h-[45px] w-full items-center justify-between">
+        
+        {/* Logo + Brand Text */}
+        <a
+          href="/"
+          className="flex h-[42px] shrink-0 items-center gap-[8px]"
+        >
+          <img
+            src={logo}
+            alt="ChauffeurX Logo"
+            className="h-full w-auto object-contain"
+          />
+          <span className="text-[20px] font-extrabold tracking-tight text-[#0d3b1e] leading-none">
+            CHAUFFEUR<span className="text-[#9cb32d]">X</span>
+          </span>
+        </a>
 
         {/* Navigation Links */}
-        <div className="flex items-center gap-[28px]">
+        <div className="hidden md:flex items-center gap-[32px]">
           {navItems.map((item) => (
             <a
               key={item}
-              href="#"
-              className="whitespace-nowrap text-[11px] font-medium text-[#171717] hover:text-[#849f32] transition"
+              href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
+              className="whitespace-nowrap text-[12px] font-medium text-[#171717] hover:text-[#849f32] transition"
             >
               {item}
             </a>
@@ -63,7 +64,7 @@ export default function Navbar() {
         </div>
 
         {/* Right Buttons */}
-        <div className="flex shrink-0 items-center gap-[8px]">
+        <div className="flex shrink-0 items-center gap-[10px]">
           <NavButton primary>
             Request a Demo
           </NavButton>
