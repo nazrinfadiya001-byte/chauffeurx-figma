@@ -1,6 +1,6 @@
 import React from "react";
 import CheckIcon from "./CheckIcon";
-import FleetMapIllustration from "./FleetMapIllustration";
+import FleetMapImage from "../assets/map 15.png";
 
 const features = [
   "Real-Time Fleet Sync",
@@ -16,7 +16,6 @@ export default function AboutChauffeurX() {
       className="relative w-full bg-white py-16 md:py-24"
     >
       <div className="mx-auto grid w-[calc(100%-40px)] max-w-[1153px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        
         {/* Left Column: Text & CTA */}
         <div className="lg:col-span-6">
           {/* Eyebrow */}
@@ -26,10 +25,12 @@ export default function AboutChauffeurX() {
           </div>
 
           {/* Main Heading */}
-          <h2 className="text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-[#082b14] sm:text-[44px] md:text-[48px]">
-            Everything Your
+          <h2 className="text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-black sm:text-[44px] md:text-[48px]">
             <br />
-            Transportation Team Needs,
+            <span className="text-[#082b14]">
+              Everything Your Transportation Team Needs
+            </span>
+            ,
             <br />
             Connected in One Place.
           </h2>
@@ -90,11 +91,14 @@ export default function AboutChauffeurX() {
           </div>
         </div>
 
-        {/* Right Column: Map Graphic */}
-        <div className="lg:col-span-6">
-          <FleetMapIllustration />
+        {/* Right Column: Map Image */}
+        <div className="flex items-center justify-center lg:col-span-6">
+          <img
+            src={FleetMapImage}
+            alt="ChauffeurX fleet map"
+            className="h-auto w-full max-w-[550px] object-contain"
+          />
         </div>
-
       </div>
     </section>
   );
